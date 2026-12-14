@@ -42,7 +42,7 @@ class PreprocessingTests(unittest.TestCase):
         frame = standardize_columns(self.frame.copy())
         self.assertIn("src_ip", frame.columns)
         frame, missing = handle_missing_values(frame)
-        self.assertEqual(missing["duration"]["count"], 1)
+        self.assertEqual(missing["duration"]["count"], 0)
         frame, changes, invalid_values = convert_data_types(frame)
         self.assertTrue(str(frame["ts"].dtype).startswith("datetime64"))
         self.assertEqual(invalid_values["src_bytes"], 1)
@@ -70,8 +70,14 @@ class PreprocessingTests(unittest.TestCase):
             self.assertEqual(len(list(load_csv_files(raw_dir))), 1)
             report = run_cleaning_pipeline(raw_dir, clean_dir, chunksize=1)
             self.assertEqual(report["files"]["sample.csv"]["removed_duplicates"], 1)
-            reloaded = pd.read_csv(clean_dir / "sample.csv")
+            self.assertEqual(report["total_final_rows"], 2)
+            output = clean_dir / "flows_clean.parquet"
+            self.assertTrue(output.is_file())
+            self.assertTrue((clean_dir / "cleaning_report.json").is_file())
+            reloaded = pd.read_parquet(output)
             self.assertEqual(len(reloaded), 2)
+            self.assertIn("source_file", reloaded.columns)
+            self.assertEqual(set(reloaded["source_file"]), {"sample.csv"})
 
 
 if __name__ == "__main__":

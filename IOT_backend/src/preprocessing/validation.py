@@ -37,6 +37,14 @@ def validate_dataframe(dataframe: pd.DataFrame) -> dict[str, Any]:
         observed = sorted(str(value) for value in dataframe["label"].dropna().unique())
         issues["observed_labels"] = observed
         issues["unexpected_labels"] = [value for value in observed if value not in {"0", "1"}]
+    if "label" in dataframe and "type" in dataframe:
+        labels = dataframe["label"].astype("string")
+        types = dataframe["type"].astype("string").str.strip().str.lower()
+        is_zero = labels == "0"
+        is_one = labels == "1"
+        is_normal = types == "normal"
+        mismatch = (is_zero & ~is_normal) | (is_one & is_normal)
+        issues["label_type_mismatches"] = int(mismatch.sum())
     if "ts" in dataframe:
         issues["invalid_timestamps"] = int(dataframe["ts"].isna().sum())
     return issues

@@ -66,11 +66,18 @@ def convert_data_types(
         non_missing = dataframe[column].notna()
         numeric = pd.to_numeric(dataframe[column], errors="coerce")
         invalid_values[column] = int((non_missing & numeric.isna()).sum())
-        if column != "duration":
-            numeric = numeric.mask(numeric.notna() & (numeric % 1 != 0))
-            dataframe[column] = numeric.astype("Int64")
-        else:
+        if column == "duration":
             dataframe[column] = numeric.astype("Float64")
+        else:
+            non_null = numeric.dropna()
+            is_integral = bool((non_null % 1 == 0).all())
+            if is_integral:
+                dataframe[column] = numeric.astype("Int64")
+            else:
+                invalid_values[f"{column}_fractional"] = int(
+                    (numeric.notna() & (numeric % 1 != 0)).sum()
+                )
+                dataframe[column] = numeric.astype("Float64")
         changes[column] = {"from": before, "to": str(dataframe[column].dtype)}
     for column in set(dataframe.columns).difference(NUMERIC_COLUMNS | {"ts"}).difference(IP_COLUMNS):
         if dataframe[column].dtype == "object":

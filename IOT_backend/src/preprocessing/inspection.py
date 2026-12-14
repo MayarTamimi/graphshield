@@ -23,12 +23,14 @@ def inspect_dataframe(dataframe: pd.DataFrame) -> dict[str, Any]:
     }
 
 
-def inspect_csv_file(file_path: str | Path, *, chunksize: int = 100_000) -> dict[str, Any]:
+def inspect_csv_file(
+    file_path: str | Path, *, chunksize: int = 100_000, nrows: int | None = None
+) -> dict[str, Any]:
     row_count = 0
     missing_counts: defaultdict[str, int] = defaultdict(int)
     dtypes: dict[str, str] = {}
     columns: list[str] | None = None
-    reader = read_csv_file(file_path, chunksize=chunksize)
+    reader = read_csv_file(file_path, chunksize=chunksize, nrows=nrows)
     for chunk in reader: 
         row_count += len(chunk)
         columns = list(chunk.columns)

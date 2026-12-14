@@ -1,0 +1,31 @@
+# NOTE: IOT_backend/data/raw/*.csv is ~1 GB of large CSVs already committed.
+# Consider migrating it to Git LFS to keep clone/pull sizes sane:
+#   git lfs install
+#   git lfs track "IOT_backend/data/raw/*.csv"
+#   git add .gitattributes
+
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.ipynb_checkpoints/
+.venv/
+venv/
+env/
+
+# Generated data artifacts
+IOT_backend/data/processed/
+IOT_backend/data/cleaned/
+*.parquet
+*.feather
+*.pt
+*.pth
+
+# Training outputs
+checkpoints/
+runs/
+*.log
+
+# OS / editor
+.DS_Store
+Thumbs.db
