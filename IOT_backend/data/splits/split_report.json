@@ -1,0 +1,365 @@
+{
+  "source": "C:\\Users\\Mayar\\OneDrive\\Desktop\\University\\grad_project\\IOT_backend\\data\\processed\\flows_clean.parquet",
+  "output_dir": "C:\\Users\\Mayar\\OneDrive\\Desktop\\University\\grad_project\\IOT_backend\\data\\splits",
+  "gap_threshold": "6 hours",
+  "val_fraction": 0.15,
+  "embargo": "10 minutes",
+  "validation_note": "val is carved from the time tail of each train attack campaign and is for tuning only; the test split is campaign-independent.",
+  "normal_fractions": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "total_rows": 6447652,
+  "embargo_dropped_rows": 46,
+  "final_rows": 6447606,
+  "splits": {
+    "train": {
+      "rows": 3003098,
+      "labels": {
+        "1": 2632089,
+        "0": 371009
+      },
+      "types": {
+        "backdoor": 172197,
+        "ddos": 543785,
+        "dos": 264769,
+        "injection": 106415,
+        "normal": 371009,
+        "password": 329058,
+        "scanning": 676209,
+        "xss": 539656
+      }
+    },
+    "val": {
+      "rows": 539457,
+      "labels": {
+        "1": 460086,
+        "0": 79371
+      },
+      "types": {
+        "backdoor": 30379,
+        "ddos": 95943,
+        "dos": 46704,
+        "injection": 18778,
+        "normal": 79371,
+        "password": 58064,
+        "scanning": 115110,
+        "xss": 95108
+      }
+    },
+    "test": {
+      "rows": 2905051,
+      "labels": {
+        "1": 2825623,
+        "0": 79428
+      },
+      "types": {
+        "backdoor": 302807,
+        "ddos": 481327,
+        "dos": 459769,
+        "injection": 327464,
+        "mitm": 1043,
+        "normal": 79428,
+        "password": 344152,
+        "ransomware": 32214,
+        "scanning": 388262,
+        "xss": 488585
+      }
+    }
+  },
+  "attack_types": [
+    "backdoor",
+    "ddos",
+    "dos",
+    "injection",
+    "mitm",
+    "password",
+    "ransomware",
+    "scanning",
+    "xss"
+  ],
+  "trainable_types": [
+    "backdoor",
+    "ddos",
+    "dos",
+    "injection",
+    "password",
+    "scanning",
+    "xss"
+  ],
+  "val_carved_from_train_campaigns": [
+    "backdoor",
+    "ddos",
+    "dos",
+    "injection",
+    "password",
+    "scanning",
+    "xss"
+  ],
+  "coverage_checks": {
+    "all_flows_assigned": true,
+    "row_conservation": true,
+    "normal_in_every_split": true,
+    "every_attack_type_in_test": true,
+    "trainable_types_in_train": true,
+    "trainable_types_in_val": true,
+    "no_attack_segment_in_multiple_tiers": true,
+    "test_campaigns_disjoint_from_train": true
+  },
+  "all_checks_passed": true,
+  "segments": [
+    {
+      "segment_id": "Network_dataset_1:normal:1",
+      "source_file": "Network_dataset_1.csv",
+      "type": "normal",
+      "label": 0,
+      "tier": "normal_time",
+      "val_fraction": 0.0,
+      "reason": "normal background: time split per file"
+    },
+    {
+      "segment_id": "Network_dataset_1:normal:2",
+      "source_file": "Network_dataset_1.csv",
+      "type": "normal",
+      "label": 0,
+      "tier": "normal_time",
+      "val_fraction": 0.0,
+      "reason": "normal background: time split per file"
+    },
+    {
+      "segment_id": "Network_dataset_1:scanning:1",
+      "source_file": "Network_dataset_1.csv",
+      "type": "scanning",
+      "label": 1,
+      "tier": "train",
+      "val_fraction": 0.15,
+      "reason": "earliest segment for type"
+    },
+    {
+      "segment_id": "Network_dataset_11:dos:1",
+      "source_file": "Network_dataset_11.csv",
+      "type": "dos",
+      "label": 1,
+      "tier": "test",
+      "val_fraction": 0.0,
+      "reason": "latest segment for type"
+    },
+    {
+      "segment_id": "Network_dataset_11:injection:1",
+      "source_file": "Network_dataset_11.csv",
+      "type": "injection",
+      "label": 1,
+      "tier": "train",
+      "val_fraction": 0.15,
+      "reason": "earliest segment for type"
+    },
+    {
+      "segment_id": "Network_dataset_11:normal:1",
+      "source_file": "Network_dataset_11.csv",
+      "type": "normal",
+      "label": 0,
+      "tier": "normal_time",
+      "val_fraction": 0.0,
+      "reason": "normal background: time split per file"
+    },
+    {
+      "segment_id": "Network_dataset_12:ddos:1",
+      "source_file": "Network_dataset_12.csv",
+      "type": "ddos",
+      "label": 1,
+      "tier": "train",
+      "val_fraction": 0.15,
+      "reason": "earliest segment for type"
+    },
+    {
+      "segment_id": "Network_dataset_12:injection:1",
+      "source_file": "Network_dataset_12.csv",
+      "type": "injection",
+      "label": 1,
+      "tier": "test",
+      "val_fraction": 0.0,
+      "reason": "latest segment for type"
+    },
+    {
+      "segment_id": "Network_dataset_12:normal:1",
+      "source_file": "Network_dataset_12.csv",
+      "type": "normal",
+      "label": 0,
+      "tier": "normal_time",
+      "val_fraction": 0.0,
+      "reason": "normal background: time split per file"
+    },
+    {
+      "segment_id": "Network_dataset_18:ddos:1",
+      "source_file": "Network_dataset_18.csv",
+      "type": "ddos",
+      "label": 1,
+      "tier": "test",
+      "val_fraction": 0.0,
+      "reason": "latest segment for type"
+    },
+    {
+      "segment_id": "Network_dataset_18:normal:1",
+      "source_file": "Network_dataset_18.csv",
+      "type": "normal",
+      "label": 0,
+      "tier": "normal_time",
+      "val_fraction": 0.0,
+      "reason": "normal background: time split per file"
+    },
+    {
+      "segment_id": "Network_dataset_18:normal:2",
+      "source_file": "Network_dataset_18.csv",
+      "type": "normal",
+      "label": 0,
+      "tier": "normal_time",
+      "val_fraction": 0.0,
+      "reason": "normal background: time split per file"
+    },
+    {
+      "segment_id": "Network_dataset_18:password:1",
+      "source_file": "Network_dataset_18.csv",
+      "type": "password",
+      "label": 1,
+      "tier": "train",
+      "val_fraction": 0.15,
+      "reason": "earliest segment for type"
+    },
+    {
+      "segment_id": "Network_dataset_20:normal:1",
+      "source_file": "Network_dataset_20.csv",
+      "type": "normal",
+      "label": 0,
+      "tier": "normal_time",
+      "val_fraction": 0.0,
+      "reason": "normal background: time split per file"
+    },
+    {
+      "segment_id": "Network_dataset_20:password:1",
+      "source_file": "Network_dataset_20.csv",
+      "type": "password",
+      "label": 1,
+      "tier": "test",
+      "val_fraction": 0.0,
+      "reason": "latest segment for type"
+    },
+    {
+      "segment_id": "Network_dataset_20:xss:1",
+      "source_file": "Network_dataset_20.csv",
+      "type": "xss",
+      "label": 1,
+      "tier": "train",
+      "val_fraction": 0.15,
+      "reason": "earliest segment for type"
+    },
+    {
+      "segment_id": "Network_dataset_22:backdoor:1",
+      "source_file": "Network_dataset_22.csv",
+      "type": "backdoor",
+      "label": 1,
+      "tier": "train",
+      "val_fraction": 0.15,
+      "reason": "earliest segment for type"
+    },
+    {
+      "segment_id": "Network_dataset_22:normal:1",
+      "source_file": "Network_dataset_22.csv",
+      "type": "normal",
+      "label": 0,
+      "tier": "normal_time",
+      "val_fraction": 0.0,
+      "reason": "normal background: time split per file"
+    },
+    {
+      "segment_id": "Network_dataset_22:normal:2",
+      "source_file": "Network_dataset_22.csv",
+      "type": "normal",
+      "label": 0,
+      "tier": "normal_time",
+      "val_fraction": 0.0,
+      "reason": "normal background: time split per file"
+    },
+    {
+      "segment_id": "Network_dataset_22:ransomware:1",
+      "source_file": "Network_dataset_22.csv",
+      "type": "ransomware",
+      "label": 1,
+      "tier": "test",
+      "val_fraction": 0.0,
+      "reason": "single-segment type: test-only"
+    },
+    {
+      "segment_id": "Network_dataset_22:xss:1",
+      "source_file": "Network_dataset_22.csv",
+      "type": "xss",
+      "label": 1,
+      "tier": "test",
+      "val_fraction": 0.0,
+      "reason": "latest segment for type"
+    },
+    {
+      "segment_id": "Network_dataset_23:backdoor:1",
+      "source_file": "Network_dataset_23.csv",
+      "type": "backdoor",
+      "label": 1,
+      "tier": "test",
+      "val_fraction": 0.0,
+      "reason": "latest segment for type"
+    },
+    {
+      "segment_id": "Network_dataset_23:mitm:1",
+      "source_file": "Network_dataset_23.csv",
+      "type": "mitm",
+      "label": 1,
+      "tier": "test",
+      "val_fraction": 0.0,
+      "reason": "single-segment type: test-only"
+    },
+    {
+      "segment_id": "Network_dataset_23:normal:1",
+      "source_file": "Network_dataset_23.csv",
+      "type": "normal",
+      "label": 0,
+      "tier": "normal_time",
+      "val_fraction": 0.0,
+      "reason": "normal background: time split per file"
+    },
+    {
+      "segment_id": "Network_dataset_8:dos:1",
+      "source_file": "Network_dataset_8.csv",
+      "type": "dos",
+      "label": 1,
+      "tier": "train",
+      "val_fraction": 0.15,
+      "reason": "earliest segment for type"
+    },
+    {
+      "segment_id": "Network_dataset_8:normal:1",
+      "source_file": "Network_dataset_8.csv",
+      "type": "normal",
+      "label": 0,
+      "tier": "normal_time",
+      "val_fraction": 0.0,
+      "reason": "normal background: time split per file"
+    },
+    {
+      "segment_id": "Network_dataset_8:normal:2",
+      "source_file": "Network_dataset_8.csv",
+      "type": "normal",
+      "label": 0,
+      "tier": "normal_time",
+      "val_fraction": 0.0,
+      "reason": "normal background: time split per file"
+    },
+    {
+      "segment_id": "Network_dataset_8:scanning:1",
+      "source_file": "Network_dataset_8.csv",
+      "type": "scanning",
+      "label": 1,
+      "tier": "test",
+      "val_fraction": 0.0,
+      "reason": "latest segment for type"
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "gap_threshold": "6 hours",
+  "gap_threshold_seconds": 21600,
+  "source": "C:\\Users\\Mayar\\OneDrive\\Desktop\\University\\grad_project\\IOT_backend\\data\\processed\\flows_clean.parquet",
+  "total_segments": 28,
+  "total_rows": 6447652,
+  "segments": [
+    {
+      "segment_id": "Network_dataset_1:normal:1",
+      "source_file": "Network_dataset_1.csv",
+      "type": "normal",
+      "label": 0,
+      "t_start": "2019-04-02T09:45:58+00:00",
+      "t_end": "2019-04-04T07:50:11+00:00",
+      "n_rows": 194474
+    },
+    {
+      "segment_id": "Network_dataset_1:normal:2",
+      "source_file": "Network_dataset_1.csv",
+      "type": "normal",
+      "label": 0,
+      "t_start": "2019-04-23T12:10:10+00:00",
+      "t_end": "2019-04-23T13:22:59+00:00",
+      "n_rows": 7780
+    },
+    {
+      "segment_id": "Network_dataset_1:scanning:1",
+      "source_file": "Network_dataset_1.csv",
+      "type": "scanning",
+      "label": 1,
+      "t_start": "2019-04-23T12:10:10+00:00",
+      "t_end": "2019-04-23T13:23:00+00:00",
+      "n_rows": 791321
+    },
+    {
+      "segment_id": "Network_dataset_11:dos:1",
+      "source_file": "Network_dataset_11.csv",
+      "type": "dos",
+      "label": 1,
+      "t_start": "2019-04-25T00:50:26+00:00",
+      "t_end": "2019-04-25T02:50:21+00:00",
+      "n_rows": 459769
+    },
+    {
+      "segment_id": "Network_dataset_11:injection:1",
+      "source_file": "Network_dataset_11.csv",
+      "type": "injection",
+      "label": 1,
+      "t_start": "2019-04-25T05:49:20+00:00",
+      "t_end": "2019-04-25T07:05:29+00:00",
+      "n_rows": 125195
+    },
+    {
+      "segment_id": "Network_dataset_11:normal:1",
+      "source_file": "Network_dataset_11.csv",
+      "type": "normal",
+      "label": 0,
+      "t_start": "2019-04-25T00:50:27+00:00",
+      "t_end": "2019-04-25T07:05:28+00:00",
+      "n_rows": 35168
+    },
+    {
+      "segment_id": "Network_dataset_12:ddos:1",
+      "source_file": "Network_dataset_12.csv",
+      "type": "ddos",
+      "label": 1,
+      "t_start": "2019-04-25T14:48:47+00:00",
+      "t_end": "2019-04-25T17:01:59+00:00",
+      "n_rows": 639730
+    },
+    {
+      "segment_id": "Network_dataset_12:injection:1",
+      "source_file": "Network_dataset_12.csv",
+      "type": "injection",
+      "label": 1,
+      "t_start": "2019-04-25T07:05:29+00:00",
+      "t_end": "2019-04-25T10:14:19+00:00",
+      "n_rows": 327464
+    },
+    {
+      "segment_id": "Network_dataset_12:normal:1",
+      "source_file": "Network_dataset_12.csv",
+      "type": "normal",
+      "label": 0,
+      "t_start": "2019-04-25T07:05:31+00:00",
+      "t_end": "2019-04-25T17:01:08+00:00",
+      "n_rows": 32806
+    },
+    {
+      "segment_id": "Network_dataset_18:ddos:1",
+      "source_file": "Network_dataset_18.csv",
+      "type": "ddos",
+      "label": 1,
+      "t_start": "2019-04-26T05:27:11+00:00",
+      "t_end": "2019-04-26T07:33:32+00:00",
+      "n_rows": 481327
+    },
+    {
+      "segment_id": "Network_dataset_18:normal:1",
+      "source_file": "Network_dataset_18.csv",
+      "type": "normal",
+      "label": 0,
+      "t_start": "2019-04-26T05:27:15+00:00",
+      "t_end": "2019-04-26T07:33:29+00:00",
+      "n_rows": 35774
+    },
+    {
+      "segment_id": "Network_dataset_18:normal:2",
+      "source_file": "Network_dataset_18.csv",
+      "type": "normal",
+      "label": 0,
+      "t_start": "2019-04-26T13:44:50+00:00",
+      "t_end": "2019-04-26T17:53:18+00:00",
+      "n_rows": 13662
+    },
+    {
+      "segment_id": "Network_dataset_18:password:1",
+      "source_file": "Network_dataset_18.csv",
+      "type": "password",
+      "label": 1,
+      "t_start": "2019-04-26T13:45:48+00:00",
+      "t_end": "2019-04-26T17:54:05+00:00",
+      "n_rows": 387124
+    },
+    {
+      "segment_id": "Network_dataset_20:normal:1",
+      "source_file": "Network_dataset_20.csv",
+      "type": "normal",
+      "label": 0,
+      "t_start": "2019-04-27T01:25:17+00:00",
+      "t_end": "2019-04-27T07:57:42+00:00",
+      "n_rows": 21082
+    },
+    {
+      "segment_id": "Network_dataset_20:password:1",
+      "source_file": "Network_dataset_20.csv",
+      "type": "password",
+      "label": 1,
+      "t_start": "2019-04-27T01:25:17+00:00",
+      "t_end": "2019-04-27T03:47:45+00:00",
+      "n_rows": 344152
+    },
+    {
+      "segment_id": "Network_dataset_20:xss:1",
+      "source_file": "Network_dataset_20.csv",
+      "type": "xss",
+      "label": 1,
+      "t_start": "2019-04-27T04:54:22+00:00",
+      "t_end": "2019-04-27T07:57:43+00:00",
+      "n_rows": 634766
+    },
+    {
+      "segment_id": "Network_dataset_22:backdoor:1",
+      "source_file": "Network_dataset_22.csv",
+      "type": "backdoor",
+      "label": 1,
+      "t_start": "2019-04-28T07:29:59+00:00",
+      "t_end": "2019-04-28T21:05:32+00:00",
+      "n_rows": 202578
+    },
+    {
+      "segment_id": "Network_dataset_22:normal:1",
+      "source_file": "Network_dataset_22.csv",
+      "type": "normal",
+      "label": 0,
+      "t_start": "2019-04-27T11:06:43+00:00",
+      "t_end": "2019-04-27T12:40:53+00:00",
+      "n_rows": 6677
+    },
+    {
+      "segment_id": "Network_dataset_22:normal:2",
+      "source_file": "Network_dataset_22.csv",
+      "type": "normal",
+      "label": 0,
+      "t_start": "2019-04-28T03:49:50+00:00",
+      "t_end": "2019-04-28T21:05:09+00:00",
+      "n_rows": 128657
+    },
+    {
+      "segment_id": "Network_dataset_22:ransomware:1",
+      "source_file": "Network_dataset_22.csv",
+      "type": "ransomware",
+      "label": 1,
+      "t_start": "2019-04-28T03:49:50+00:00",
+      "t_end": "2019-04-28T06:05:25+00:00",
+      "n_rows": 32214
+    },
+    {
+      "segment_id": "Network_dataset_22:xss:1",
+      "source_file": "Network_dataset_22.csv",
+      "type": "xss",
+      "label": 1,
+      "t_start": "2019-04-27T11:06:41+00:00",
+      "t_end": "2019-04-27T12:40:53+00:00",
+      "n_rows": 488585
+    },
+    {
+      "segment_id": "Network_dataset_23:backdoor:1",
+      "source_file": "Network_dataset_23.csv",
+      "type": "backdoor",
+      "label": 1,
+      "t_start": "2019-04-28T21:05:32+00:00",
+      "t_end": "2019-04-29T09:45:33+00:00",
+      "n_rows": 302807
+    },
+    {
+      "segment_id": "Network_dataset_23:mitm:1",
+      "source_file": "Network_dataset_23.csv",
+      "type": "mitm",
+      "label": 1,
+      "t_start": "2019-04-29T12:20:42+00:00",
+      "t_end": "2019-04-29T14:45:29+00:00",
+      "n_rows": 1043
+    },
+    {
+      "segment_id": "Network_dataset_23:normal:1",
+      "source_file": "Network_dataset_23.csv",
+      "type": "normal",
+      "label": 0,
+      "t_start": "2019-04-28T21:05:56+00:00",
+      "t_end": "2019-04-29T14:45:56+00:00",
+      "n_rows": 32454
+    },
+    {
+      "segment_id": "Network_dataset_8:dos:1",
+      "source_file": "Network_dataset_8.csv",
+      "type": "dos",
+      "label": 1,
+      "t_start": "2019-04-24T18:13:42+00:00",
+      "t_end": "2019-04-24T20:13:13+00:00",
+      "n_rows": 311475
+    },
+    {
+      "segment_id": "Network_dataset_8:normal:1",
+      "source_file": "Network_dataset_8.csv",
+      "type": "normal",
+      "label": 0,
+      "t_start": "2019-04-24T06:12:48+00:00",
+      "t_end": "2019-04-24T06:53:57+00:00",
+      "n_rows": 1169
+    },
+    {
+      "segment_id": "Network_dataset_8:normal:2",
+      "source_file": "Network_dataset_8.csv",
+      "type": "normal",
+      "label": 0,
+      "t_start": "2019-04-24T18:13:42+00:00",
+      "t_end": "2019-04-24T20:13:11+00:00",
+      "n_rows": 20137
+    },
+    {
+      "segment_id": "Network_dataset_8:scanning:1",
+      "source_file": "Network_dataset_8.csv",
+      "type": "scanning",
+      "label": 1,
+      "t_start": "2019-04-24T06:12:48+00:00",
+      "t_end": "2019-04-24T09:22:45+00:00",
+      "n_rows": 388262
+    }
+  ]
+}
