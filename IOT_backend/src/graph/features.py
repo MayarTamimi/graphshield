@@ -46,7 +46,7 @@ def _numeric_stats(
     stats: dict[str, dict[str, float]] = {}
     for column in columns:
         values = _signed_log1p(frame[column])
-        if not values.map(math.isfinite).all():
+        if not np.isfinite(values.to_numpy(dtype="float64")).all():
             raise ValueError(f"Non-finite values found in numeric feature {column!r}")
         mean = float(values.mean())
         std = float(values.std(ddof=0))
@@ -147,10 +147,12 @@ def encode_edges(edges: pd.DataFrame, encoder: dict[str, Any]) -> pd.DataFrame:
     encoded: dict[str, Any] = {}
     for column in EDGE_NUMERIC_FEATURES:
         spec = encoder["edge_numeric"][column]
-        values = (_signed_log1p(edges[column]) - spec["mean"]) / spec["std"]
-        if not values.map(math.isfinite).all():
+        values = (
+            (_signed_log1p(edges[column]) - spec["mean"]) / spec["std"]
+        ).to_numpy(dtype="float64")
+        if not np.isfinite(values).all():
             raise ValueError(f"Edge feature {column!r} produced non-finite values")
-        encoded[column] = values.to_numpy(dtype="float64")
+        encoded[column] = values
     for column in EDGE_CATEGORICAL_FEATURES:
         spec = encoder["categorical"][column]
         tokens = (
@@ -171,10 +173,12 @@ def encode_nodes(nodes: pd.DataFrame, encoder: dict[str, Any]) -> pd.DataFrame:
     encoded: dict[str, Any] = {}
     for column in NODE_NUMERIC_FEATURES:
         spec = encoder["node_numeric"][column]
-        values = (_signed_log1p(nodes[column]) - spec["mean"]) / spec["std"]
-        if not values.map(math.isfinite).all():
+        values = (
+            (_signed_log1p(nodes[column]) - spec["mean"]) / spec["std"]
+        ).to_numpy(dtype="float64")
+        if not np.isfinite(values).all():
             raise ValueError(f"Node feature {column!r} produced non-finite values")
-        encoded[column] = values.to_numpy(dtype="float64")
+        encoded[column] = values
     encoded["is_internal"] = nodes["is_internal"].astype("float64").to_numpy()
     return pd.DataFrame(encoded, index=nodes.index, columns=list(NODE_FEATURES))
 
@@ -215,13 +219,14 @@ def _encoding_checks(
             len(encoded_edges) == len(edges) and len(encoded_nodes) == len(nodes)
         ),
         "edge_numeric_finite": bool(
-            encoded_edges[numeric_edge_columns].map(math.isfinite).all().all()
+            np.isfinite(
+                encoded_edges[numeric_edge_columns].to_numpy(dtype="float64")
+            ).all()
         ),
         "node_numeric_finite": bool(
-            encoded_nodes[list(NODE_NUMERIC_FEATURES)]
-            .map(math.isfinite)
-            .all()
-            .all()
+            np.isfinite(
+                encoded_nodes[list(NODE_NUMERIC_FEATURES)].to_numpy(dtype="float64")
+            ).all()
         ),
         "categorical_in_vocab_range": all(
             bool(
