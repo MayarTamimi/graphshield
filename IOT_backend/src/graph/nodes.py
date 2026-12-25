@@ -1,4 +1,12 @@
-"""Build per-window device node tables with features and suspicion labels."""
+"""Build per-window device node tables with features and suspicion labels.
+
+``y=1`` means Suspicious. A device is Suspicious in a window when it is a
+documented attacker that sent at least one attack flow, or when it sent at least
+``LABEL_MIN_ATTACK_FLOWS`` attack flows that make up at least
+``LABEL_MIN_ATTACK_SHARE`` of its outgoing flows. The second condition keeps
+compromised devices (for example in backdoor attacks) while leaving victims that
+only reply to an attacker as Normal.
+"""
 
 from __future__ import annotations
 
@@ -10,10 +18,13 @@ from typing import Any
 import pandas as pd
 
 from .schema import (
+    DOCUMENTED_ATTACKERS,
     EDGE_CATEGORICAL_FEATURES,
     EDGE_NUMERIC_FEATURES,
     FLOW_LABEL_COLUMN,
     FORBIDDEN_FEATURE_COLUMNS,
+    LABEL_MIN_ATTACK_FLOWS,
+    LABEL_MIN_ATTACK_SHARE,
     NODE_FEATURES,
     NODE_LABEL_COLUMN,
     NODE_NUMERIC_FEATURES,
@@ -50,7 +61,24 @@ _REQUIRED_EDGE_COLUMNS = {
     *EDGE_NUMERIC_FEATURES,
     "edge_label",
     "edge_attack_type",
+    "attack_flow_count",
 }
+
+
+def suspicious_devices(edges: pd.DataFrame) -> pd.DataFrame:
+    """Return the ``(window_key, ip)`` pairs labelled Suspicious by the rule."""
+    sent = edges.groupby([WINDOW_KEY_COLUMN, "src_ip"], as_index=False).agg(
+        flows=("flow_count", "sum"), attacks=("attack_flow_count", "sum")
+    )
+    documented = sent["src_ip"].isin(DOCUMENTED_ATTACKERS) & (sent["attacks"] > 0)
+    mostly_attacking = (sent["attacks"] >= LABEL_MIN_ATTACK_FLOWS) & (
+        sent["attacks"] >= LABEL_MIN_ATTACK_SHARE * sent["flows"]
+    )
+    return (
+        sent.loc[documented | mostly_attacking, [WINDOW_KEY_COLUMN, "src_ip"]]
+        .rename(columns={"src_ip": "ip"})
+        .reset_index(drop=True)
+    )
 
 
 def _stable_mode(values: pd.Series) -> str | None:
@@ -67,7 +95,7 @@ def _empty_node_table() -> pd.DataFrame:
 
 
 def build_nodes(edges: pd.DataFrame, *, split: str) -> pd.DataFrame:
-    """Derive per-window node features and src-only suspicion labels from edges."""
+    """Derive per-window node features and suspicion labels from edges."""
     if split not in SPLITS:
         raise ValueError(f"split must be one of {SPLITS}, got {split!r}")
     missing = _REQUIRED_EDGE_COLUMNS.difference(edges.columns)
@@ -143,6 +171,9 @@ def build_nodes(edges: pd.DataFrame, *, split: str) -> pd.DataFrame:
         [WINDOW_KEY_COLUMN, "ip"], as_index=False
     )["edge_attack_type"].agg(_stable_mode)
     attack_nodes = attack_nodes.rename(columns={"edge_attack_type": "attack_type"})
+    attack_nodes = attack_nodes.merge(
+        suspicious_devices(work), on=[WINDOW_KEY_COLUMN, "ip"], how="inner"
+    )
     attack_nodes[NODE_LABEL_COLUMN] = 1
 
     nodes = (
@@ -230,6 +261,9 @@ def _node_checks(
             .itertuples(index=False, name=None),
         )
     )
+    expected = set(
+        map(tuple, suspicious_devices(edges).itertuples(index=False, name=None))
+    )
     contiguous = True
     for _, group in nodes.groupby(WINDOW_KEY_COLUMN, sort=False):
         if list(group["node_index"]) != list(range(len(group))):
@@ -242,7 +276,8 @@ def _node_checks(
         "node_index_unique": not bool(
             nodes.duplicated(subset=[WINDOW_KEY_COLUMN, "node_index"]).any()
         ),
-        "suspicious_rule_matches_src": flagged == attack_sources,
+        "suspicious_rule_matches": flagged == expected,
+        "suspicious_sent_attacks": flagged <= attack_sources,
         "victims_not_flagged_unless_src": (flagged & attack_victims) <= attack_sources,
         "attack_type_present_for_suspicious": bool(
             nodes.loc[suspicious_mask, "attack_type"].notna().all()
@@ -298,6 +333,15 @@ def build_node_table(
             (suspicious_mask & (nodes["is_internal"] == 1)).sum()
         ),
         "attack_windows": attack_windows,
+        "label_rule": {
+            "documented_attackers": sorted(DOCUMENTED_ATTACKERS),
+            "min_attack_flows": LABEL_MIN_ATTACK_FLOWS,
+            "min_attack_share": LABEL_MIN_ATTACK_SHARE,
+        },
+        "suspicious_by_ip": {
+            str(ip): int(count)
+            for ip, count in nodes.loc[suspicious_mask, "ip"].value_counts().items()
+        },
         "checks": checks,
         "all_checks_passed": all(checks.values()),
     }

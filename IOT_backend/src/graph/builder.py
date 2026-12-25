@@ -26,6 +26,7 @@ from .pyg_export import (
 )
 from .schema import (
     DEFAULT_WINDOW,
+    EDGE_CATEGORICAL_FEATURES,
     FORBIDDEN_FEATURE_COLUMNS,
     NODE_FEATURES,
     SPLITS,
@@ -163,8 +164,18 @@ def build_pipeline(
         "encoder_version": ENCODER_VERSION,
         "node_feature_names": list(NODE_FEATURES),
         "edge_feature_names": list(PYG_EDGE_FEATURE_NAMES),
+        "categorical_edge_features": {
+            column: {
+                "column_index": PYG_EDGE_FEATURE_NAMES.index(column),
+                "vocab_size": len(reloaded["categorical"][column]["vocab"]),
+            }
+            for column in EDGE_CATEGORICAL_FEATURES
+        },
         "targets": {
-            "node": "y: 1 iff device is src_ip of an attack flow in the window",
+            "node": (
+                "y: 1 = Suspicious (documented attacker that sent an attack flow, "
+                "or >= 10 attack flows forming >= 50% of its outgoing flows)"
+            ),
             "edge": "edge_label: 1 iff any aggregated flow has label 1 (auxiliary)",
         },
         "graph_format": (

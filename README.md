@@ -13,11 +13,11 @@ GNN training/evaluation.
   - `schema.py` - feature/target column schema and IP classification.
   - `windows.py` - 1-hour UTC window assignment and validation.
   - `edges.py` - DuckDB flow-to-edge aggregation, filtering, self-loop removal.
-  - `nodes.py` - per-window node features and src-only suspicion labels.
+  - `nodes.py` - per-window node features and suspicion labels.
   - `features.py` - train-only encoder fitting and feature encoding.
   - `pyg_export.py` - per-window PyG `Data` export with reverse edges.
   - `builder.py` - full pipeline orchestrator and manifest writer.
-- `IOT_backend/tests/` - preprocessing tests, `test_graph.py` (26 graph tests)
+- `IOT_backend/tests/` - preprocessing tests, `test_graph.py` (28 graph tests)
   and `test_splitting.py` (3 window-split tests).
 
 ## Environment
@@ -53,7 +53,8 @@ python -m graph.pyg_export              # export PyG graphs and pyg_report.json
 ```
 
 Outputs under `IOT_backend/data/graphs/` (git-ignored except
-`edge_tables/edge_report.json`, which is tracked):
+`edge_tables/edge_report.json`, `node_tables/node_report.json` and
+`graph_manifest.json`, which are tracked):
 
 | Path | Contents |
 | --- | --- |
@@ -112,12 +113,24 @@ merging continuous campaigns across files), `--val-fraction 0.15`.
   `dst_pkts_sum/mean`, `missed_bytes_sum`, `duration_mean/max`) plus indexed
   categoricals `proto`, `conn_state`, `service` (missing service token is
   `missing`, unseen tokens map to `other`).
-- Node target `y=1` iff the device is `src_ip` of at least one flow with
-  `label=1` in the window; destination-only victims are normal (`y=0`) unless
-  they also initiate attack/backdoor flows. `edge_label` (max flow label) is
-  kept as an auxiliary target. Labels and attack types are never input features.
-- Encoders are fit on the training split only; numeric features are z-scored
-  (constant features use `std=1`) and categoricals are integer-indexed.
+- Node target `y=1` means **Suspicious**, `y=0` means Normal. A device is
+  Suspicious in a window if (a) it is a documented TON_IoT attacker
+  (`192.168.1.30`-`192.168.1.39`) that sent at least one attack flow, or (b) it
+  sent at least 10 attack flows that form at least 50% of its outgoing flows.
+  TON_IoT also labels a victim's replies as attacks, so victims that only reply
+  stay Normal, while compromised devices (for example `192.168.1.193` in the
+  backdoor campaign) are Suspicious. This rule is pending supervisor approval;
+  the constants are in `schema.py`. `edge_label` (max flow label) is kept as an
+  auxiliary target. Labels and attack types are never input features.
+- Encoders are fit on the training split only; numeric features are compressed
+  with `log1p` and then z-scored (constant features use `std=1`), and
+  categoricals are integer-indexed.
+- The integer codes of `proto`, `conn_state` and `service` have no order. The
+  model must embed or one-hot them, never use them as plain numbers. Their
+  column positions and vocabulary sizes are in `graph_manifest.json` under
+  `categorical_edge_features`.
+- External nodes are context only: compute the loss and all metrics on
+  `internal_mask`.
 - Reverse edges are appended at export: each window has `E` forward directed
   edges followed by `E` reversed edges; the last `edge_attr` column is the
   binary `is_reverse` flag (16 edge features total).
@@ -154,6 +167,7 @@ python -m unittest discover -s tests -v
   splits.
 - `failed_connection_ratio` is intentionally excluded from features (kept only
   as an illustrative analysis metric).
-- Model config uses 1 attention head by default (matching Chapter 4);
-  `num_heads` is configurable, with 8 heads as an optional ablation.
+- Planned GAT (Chapter 4): several attention heads in the first layer (number to
+  be selected on validation data) and a single head in the last layer. Averaging
+  several heads in the last layer is an optional comparison.
 - A rule-based detector is deferred and not a blocker for the graph pipeline.

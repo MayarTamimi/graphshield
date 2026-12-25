@@ -85,7 +85,8 @@ def _aggregate_query(path: Path) -> str:
            mode(conn_state) AS conn_state,
            mode(service) AS service,
            max(label) AS edge_label,
-           mode(type) FILTER (WHERE label = 1) AS edge_attack_type
+           mode(type) FILTER (WHERE label = 1) AS edge_attack_type,
+           CAST(count(*) FILTER (WHERE label = 1) AS BIGINT) AS attack_flow_count
     FROM windowed
     GROUP BY source_file, window_start, src_ip, dst_ip
     """
@@ -154,6 +155,7 @@ def aggregate_edges(
     if "edge_attack_type" in kept.columns:
         kept["edge_attack_type"] = kept["edge_attack_type"].astype("string")
     kept["edge_label"] = kept["edge_label"].astype("int64")
+    kept["attack_flow_count"] = kept["attack_flow_count"].astype("int64")
     kept = kept.sort_values(
         [WINDOW_START_COLUMN, "source_file", "src_ip", "dst_ip"]
     ).reset_index(drop=True)

@@ -8,6 +8,7 @@ import math
 from pathlib import Path
 from typing import Any
 
+import numpy as np
 import pandas as pd
 
 from .schema import (
@@ -22,7 +23,7 @@ from .schema import (
     SPLITS,
 )
 
-ENCODER_VERSION = 1
+ENCODER_VERSION = 2
 ENCODER_FILENAME = "encoders.json"
 _STD_FLOOR = 1e-12
 
@@ -33,18 +34,25 @@ def _require_columns(frame: pd.DataFrame, columns: tuple[str, ...], name: str) -
         raise ValueError(f"Missing required {name} columns: {sorted(missing)}")
 
 
+def _signed_log1p(values: pd.Series) -> pd.Series:
+    """Compress heavy-tailed counts and bytes before standardization."""
+    values = values.astype("float64")
+    return np.sign(values) * np.log1p(values.abs())
+
+
 def _numeric_stats(
     frame: pd.DataFrame, columns: tuple[str, ...]
 ) -> dict[str, dict[str, float]]:
     stats: dict[str, dict[str, float]] = {}
     for column in columns:
-        values = frame[column].astype("float64")
+        values = _signed_log1p(frame[column])
         if not values.map(math.isfinite).all():
             raise ValueError(f"Non-finite values found in numeric feature {column!r}")
         mean = float(values.mean())
         std = float(values.std(ddof=0))
         if not math.isfinite(std) or std < _STD_FLOOR:
-            std = 1.0
+            # Use the exact constant so rounding in the mean cannot leave residue.
+            mean, std = float(values.iloc[0]), 1.0
         stats[column] = {"mean": mean, "std": std}
     return stats
 
@@ -85,6 +93,7 @@ def fit_encoder(
     encoder: dict[str, Any] = {
         "version": ENCODER_VERSION,
         "fit_split": fit_split,
+        "numeric_transform": "signed_log1p",
         "edge_numeric": _numeric_stats(edges, EDGE_NUMERIC_FEATURES),
         "node_numeric": _numeric_stats(nodes, NODE_NUMERIC_FEATURES),
         "categorical": {
@@ -104,6 +113,8 @@ def encoder_checks(encoder: dict[str, Any]) -> dict[str, bool]:
     categorical = encoder.get("categorical", {})
     checks = {
         "version_supported": encoder.get("version") == ENCODER_VERSION,
+        "numeric_transform_supported": encoder.get("numeric_transform")
+        == "signed_log1p",
         "fit_split_is_train": encoder.get("fit_split") == "train",
         "edge_feature_columns_match": encoder.get("edge_feature_columns")
         == list(EDGE_FEATURE_COLUMNS),
@@ -136,7 +147,7 @@ def encode_edges(edges: pd.DataFrame, encoder: dict[str, Any]) -> pd.DataFrame:
     encoded: dict[str, Any] = {}
     for column in EDGE_NUMERIC_FEATURES:
         spec = encoder["edge_numeric"][column]
-        values = (edges[column].astype("float64") - spec["mean"]) / spec["std"]
+        values = (_signed_log1p(edges[column]) - spec["mean"]) / spec["std"]
         if not values.map(math.isfinite).all():
             raise ValueError(f"Edge feature {column!r} produced non-finite values")
         encoded[column] = values.to_numpy(dtype="float64")
@@ -160,7 +171,7 @@ def encode_nodes(nodes: pd.DataFrame, encoder: dict[str, Any]) -> pd.DataFrame:
     encoded: dict[str, Any] = {}
     for column in NODE_NUMERIC_FEATURES:
         spec = encoder["node_numeric"][column]
-        values = (nodes[column].astype("float64") - spec["mean"]) / spec["std"]
+        values = (_signed_log1p(nodes[column]) - spec["mean"]) / spec["std"]
         if not values.map(math.isfinite).all():
             raise ValueError(f"Node feature {column!r} produced non-finite values")
         encoded[column] = values.to_numpy(dtype="float64")

@@ -57,7 +57,13 @@ EDGE_CATEGORICAL_FEATURES = (
 
 EDGE_FEATURE_COLUMNS = EDGE_NUMERIC_FEATURES + EDGE_CATEGORICAL_FEATURES
 
-EDGE_TARGET_COLUMNS = ("edge_label", "edge_attack_type")
+EDGE_TARGET_COLUMNS = ("edge_label", "edge_attack_type", "attack_flow_count")
+
+# Node labelling rule (y=1 means Suspicious). TON_IoT also marks a victim's
+# replies as attack flows, so "sent at least one attack flow" would flag victims.
+DOCUMENTED_ATTACKERS = frozenset(f"192.168.1.{host}" for host in range(30, 40))
+LABEL_MIN_ATTACK_FLOWS = 10
+LABEL_MIN_ATTACK_SHARE = 0.5
 
 NODE_NUMERIC_FEATURES = (
     "in_degree",
@@ -82,6 +88,7 @@ FORBIDDEN_FEATURE_COLUMNS = frozenset(
         "y",
         "edge_label",
         "edge_attack_type",
+        "attack_flow_count",
         "failed_connection_ratio",
     }
 )
@@ -92,6 +99,7 @@ CATEGORICAL_UNKNOWN_TOKEN = "other"
 __all__ = [
     "CATEGORICAL_UNKNOWN_TOKEN",
     "DEFAULT_WINDOW",
+    "DOCUMENTED_ATTACKERS",
     "EDGE_CATEGORICAL_FEATURES",
     "EDGE_FEATURE_COLUMNS",
     "EDGE_NUMERIC_FEATURES",
@@ -102,6 +110,8 @@ __all__ = [
     "FLOW_TYPE_COLUMN",
     "FORBIDDEN_FEATURE_COLUMNS",
     "INTERNAL_NETWORK",
+    "LABEL_MIN_ATTACK_FLOWS",
+    "LABEL_MIN_ATTACK_SHARE",
     "NODE_BINARY_FEATURES",
     "NODE_FEATURES",
     "NODE_LABEL_COLUMN",

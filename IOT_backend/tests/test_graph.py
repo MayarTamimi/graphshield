@@ -35,6 +35,7 @@ from graph.nodes import (  # noqa: E402
     NODE_TABLE_COLUMNS,
     build_node_table,
     build_nodes,
+    suspicious_devices,
 )
 from graph.features import (  # noqa: E402
     encode_edges,
@@ -397,7 +398,7 @@ class GraphNodeTests(unittest.TestCase):
             edges, _ = aggregate_edges(path, split="train", window="1h")
         return build_nodes(edges, split="train")
 
-    def test_suspicious_label_uses_src_only(self) -> None:
+    def test_suspicious_label_ignores_victims_and_repliers(self) -> None:
         nodes = self._nodes()
         self.assertEqual(len(nodes), 6)
         keys = {
@@ -407,18 +408,50 @@ class GraphNodeTests(unittest.TestCase):
         first_window = "2019-04-02T09:00:00Z"
         second_window = "2019-04-02T10:00:00Z"
         self.assertEqual(int(keys[(first_window, "192.168.1.30")]["y"]), 1)
-        self.assertEqual(int(keys[(first_window, "192.168.1.41")]["y"]), 1)
         self.assertEqual(
             keys[(first_window, "192.168.1.30")]["attack_type"], "scanning"
         )
-        self.assertEqual(keys[(first_window, "192.168.1.41")]["attack_type"], "ddos")
-        for ip in ["8.8.8.8", "192.168.1.40"]:
+        # 192.168.1.41 sent a single attack-labelled reply, so it stays Normal.
+        for ip in ["8.8.8.8", "192.168.1.40", "192.168.1.41"]:
             row = keys[(first_window, ip)]
             self.assertEqual(int(row["y"]), 0)
             self.assertTrue(pd.isna(row["attack_type"]))
         second = keys[(second_window, "192.168.1.41")]
         self.assertEqual(int(second["y"]), 0)
         self.assertTrue(pd.isna(second["attack_type"]))
+
+    def test_label_rule_thresholds(self) -> None:
+        rows = [
+            # ip, flows, attack flows, expected
+            ("192.168.1.30", 500, 1, True),  # documented attacker
+            ("192.168.1.31", 50, 0, False),  # documented attacker, no attack sent
+            ("192.168.1.195", 9, 9, False),  # victim replying: too few flows
+            ("192.168.1.194", 100, 49, False),  # below half of outgoing flows
+            ("192.168.1.190", 20, 10, True),  # exactly on both thresholds
+            ("192.168.1.193", 9574, 9541, True),  # compromised (backdoor)
+        ]
+        edges = pd.DataFrame(
+            {
+                "window_key": "train:f.csv:2019-04-02T09:00:00Z",
+                "src_ip": [row[0] for row in rows],
+                "flow_count": [row[1] for row in rows],
+                "attack_flow_count": [row[2] for row in rows],
+            }
+        )
+        flagged = set(suspicious_devices(edges)["ip"])
+        self.assertEqual(flagged, {row[0] for row in rows if row[3]})
+
+    def test_label_rule_sums_all_outgoing_edges(self) -> None:
+        edges = pd.DataFrame(
+            {
+                "window_key": "train:f.csv:2019-04-02T09:00:00Z",
+                "src_ip": ["192.168.1.193"] * 2,
+                "dst_ip": ["192.168.1.33", "192.168.1.1"],
+                "flow_count": [12, 30],
+                "attack_flow_count": [12, 0],
+            }
+        )
+        self.assertTrue(suspicious_devices(edges).empty)
 
     def test_node_features_and_indexes(self) -> None:
         nodes = self._nodes()
@@ -467,8 +500,9 @@ class GraphNodeTests(unittest.TestCase):
         self.assertEqual(report["nodes"], 6)
         self.assertEqual(report["windows"], 2)
         self.assertEqual(report["internal_nodes"], 4)
-        self.assertEqual(report["suspicious_nodes"], 2)
-        self.assertEqual(report["suspicious_internal_nodes"], 2)
+        self.assertEqual(report["suspicious_nodes"], 1)
+        self.assertEqual(report["suspicious_internal_nodes"], 1)
+        self.assertEqual(report["suspicious_by_ip"], {"192.168.1.30": 1})
         self.assertEqual(report["attack_windows"], 1)
 
     def test_build_nodes_rejects_missing_columns(self) -> None:
@@ -791,7 +825,7 @@ class GraphExportTests(unittest.TestCase):
             self.assertEqual(report["nodes"], len(nodes))
             self.assertEqual(report["directed_edges"], len(edges))
             self.assertEqual(report["edges_with_reverse"], 2 * len(edges))
-            self.assertEqual(report["suspicious_nodes"], 2)
+            self.assertEqual(report["suspicious_nodes"], 1)
             self.assertEqual(report["graphs_with_suspicious"], 1)
             files = sorted(path.name for path in output.glob("*.pt"))
             self.assertEqual(len(files), 2)

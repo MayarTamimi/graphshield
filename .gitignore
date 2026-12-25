@@ -11,12 +11,17 @@ venv/
 env/
 
 # Generated data artifacts
-IOT_backend/data/processed/
+IOT_backend/data/processed/*
+!IOT_backend/data/processed/cleaning_report.json
 IOT_backend/data/cleaned/
 IOT_backend/data/graphs/*
 !IOT_backend/data/graphs/edge_tables/
 IOT_backend/data/graphs/edge_tables/*
 !IOT_backend/data/graphs/edge_tables/edge_report.json
+!IOT_backend/data/graphs/node_tables/
+IOT_backend/data/graphs/node_tables/*
+!IOT_backend/data/graphs/node_tables/node_report.json
+!IOT_backend/data/graphs/graph_manifest.json
 *.parquet
 *.feather
 *.pt
