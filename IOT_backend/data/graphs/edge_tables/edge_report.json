@@ -1,0 +1,84 @@
+{
+  "window": "1h",
+  "splits": {
+    "train": {
+      "split": "train",
+      "window": "1h",
+      "source": "C:\\Users\\Mayar\\OneDrive\\Desktop\\University\\grad_project\\IOT_backend\\data\\splits\\train.parquet",
+      "output": "C:\\Users\\Mayar\\OneDrive\\Desktop\\University\\grad_project\\IOT_backend\\data\\graphs\\edge_tables\\train.parquet",
+      "input_flows": 1711756,
+      "kept_flows": 1593056,
+      "kept_edges": 16169,
+      "windows": 44,
+      "dropped_excluded_edges": 4250,
+      "dropped_excluded_flows": 52492,
+      "dropped_self_loop_edges": 73,
+      "dropped_self_loop_flows": 66208,
+      "checks": {
+        "row_conservation": true,
+        "no_excluded_ips_remaining": true,
+        "no_self_loops": true,
+        "flow_count_positive": true,
+        "no_null_features": true,
+        "no_labels_in_features": true,
+        "window_keys_match_fields": true,
+        "window_start_aligned": true,
+        "single_split": true
+      },
+      "all_checks_passed": true
+    },
+    "val": {
+      "split": "val",
+      "window": "1h",
+      "source": "C:\\Users\\Mayar\\OneDrive\\Desktop\\University\\grad_project\\IOT_backend\\data\\splits\\val.parquet",
+      "output": "C:\\Users\\Mayar\\OneDrive\\Desktop\\University\\grad_project\\IOT_backend\\data\\graphs\\edge_tables\\val.parquet",
+      "input_flows": 1253782,
+      "kept_flows": 1228463,
+      "kept_edges": 1582,
+      "windows": 12,
+      "dropped_excluded_edges": 580,
+      "dropped_excluded_flows": 8884,
+      "dropped_self_loop_edges": 20,
+      "dropped_self_loop_flows": 16435,
+      "checks": {
+        "row_conservation": true,
+        "no_excluded_ips_remaining": true,
+        "no_self_loops": true,
+        "flow_count_positive": true,
+        "no_null_features": true,
+        "no_labels_in_features": true,
+        "window_keys_match_fields": true,
+        "window_start_aligned": true,
+        "single_split": true
+      },
+      "all_checks_passed": true
+    },
+    "test": {
+      "split": "test",
+      "window": "1h",
+      "source": "C:\\Users\\Mayar\\OneDrive\\Desktop\\University\\grad_project\\IOT_backend\\data\\splits\\test.parquet",
+      "output": "C:\\Users\\Mayar\\OneDrive\\Desktop\\University\\grad_project\\IOT_backend\\data\\graphs\\edge_tables\\test.parquet",
+      "input_flows": 3446628,
+      "kept_flows": 3370066,
+      "kept_edges": 19271,
+      "windows": 61,
+      "dropped_excluded_edges": 3343,
+      "dropped_excluded_flows": 45690,
+      "dropped_self_loop_edges": 32,
+      "dropped_self_loop_flows": 30872,
+      "checks": {
+        "row_conservation": true,
+        "no_excluded_ips_remaining": true,
+        "no_self_loops": true,
+        "flow_count_positive": true,
+        "no_null_features": true,
+        "no_labels_in_features": true,
+        "window_keys_match_fields": true,
+        "window_start_aligned": true,
+        "single_split": true
+      },
+      "all_checks_passed": true
+    }
+  },
+  "all_checks_passed": true
+}

@@ -2,70 +2,89 @@
   "source": "C:\\Users\\Mayar\\OneDrive\\Desktop\\University\\grad_project\\IOT_backend\\data\\processed\\flows_clean.parquet",
   "output_dir": "C:\\Users\\Mayar\\OneDrive\\Desktop\\University\\grad_project\\IOT_backend\\data\\splits",
   "gap_threshold": "6 hours",
+  "manifest_total_segments": 28,
+  "window": "1h",
+  "window_seconds": 3600,
+  "gap": "1 hour",
+  "gap_seconds": 3600,
+  "bridge_gap": "10 minutes",
+  "bridge_gap_seconds": 600,
   "val_fraction": 0.15,
-  "embargo": "10 minutes",
-  "validation_note": "val is carved from the time tail of each train attack campaign and is for tuning only; the test split is campaign-independent.",
+  "gap_windows": 1,
   "normal_fractions": {
     "train": 0.7,
     "val": 0.15,
     "test": 0.15
   },
+  "validation_note": "Each complete (source_file, UTC window) window is assigned wholly to one split. Attack campaigns are merged across touching/overlapping files and kept in a single split; val is carved from the tail windows of train campaigns and is for tuning only; test windows are separated from train/val windows by at least the configured gap.",
   "total_rows": 6447652,
-  "embargo_dropped_rows": 46,
-  "final_rows": 6447606,
+  "total_windows": 120,
+  "assigned_windows": 117,
+  "dropped_windows_count": 3,
+  "dropped_rows": 35486,
+  "dropped_attack_flows": 26062,
+  "final_rows": 6412166,
   "splits": {
     "train": {
-      "rows": 3003098,
+      "rows": 1711756,
       "labels": {
-        "1": 2632089,
-        "0": 371009
+        "1": 1524401,
+        "0": 187355
       },
       "types": {
-        "backdoor": 172197,
-        "ddos": 543785,
-        "dos": 264769,
-        "injection": 106415,
-        "normal": 371009,
-        "password": 329058,
-        "scanning": 676209,
-        "xss": 539656
-      }
+        "dos": 261978,
+        "password": 260259,
+        "normal": 187355,
+        "xss": 309867,
+        "scanning": 60763,
+        "ddos": 631534
+      },
+      "windows": 44,
+      "attack_windows": 12,
+      "normal_only_windows": 32,
+      "mixed_class_windows": 12
     },
     "val": {
-      "rows": 539457,
+      "rows": 1253782,
       "labels": {
-        "1": 460086,
-        "0": 79371
+        "1": 1213953,
+        "0": 39829
       },
       "types": {
-        "backdoor": 30379,
-        "ddos": 95943,
-        "dos": 46704,
-        "injection": 18778,
-        "normal": 79371,
-        "password": 58064,
-        "scanning": 115110,
-        "xss": 95108
-      }
+        "ddos": 8196,
+        "password": 126865,
+        "scanning": 730558,
+        "xss": 298837,
+        "dos": 49497,
+        "normal": 39829
+      },
+      "windows": 12,
+      "attack_windows": 5,
+      "normal_only_windows": 7,
+      "mixed_class_windows": 5
     },
     "test": {
-      "rows": 2905051,
+      "rows": 3446628,
       "labels": {
-        "1": 2825623,
-        "0": 79428
+        "1": 3153396,
+        "0": 293232
       },
       "types": {
-        "backdoor": 302807,
         "ddos": 481327,
+        "normal": 293232,
         "dos": 459769,
-        "injection": 327464,
-        "mitm": 1043,
-        "normal": 79428,
         "password": 344152,
         "ransomware": 32214,
         "scanning": 388262,
-        "xss": 488585
-      }
+        "injection": 452659,
+        "backdoor": 505385,
+        "xss": 488585,
+        "mitm": 1043
+      },
+      "windows": 61,
+      "attack_windows": 55,
+      "normal_only_windows": 6,
+      "mixed_class_windows": 54
     }
   },
   "attack_types": [
@@ -80,286 +99,1361 @@
     "xss"
   ],
   "trainable_types": [
-    "backdoor",
     "ddos",
     "dos",
-    "injection",
     "password",
     "scanning",
     "xss"
   ],
   "val_carved_from_train_campaigns": [
-    "backdoor",
     "ddos",
     "dos",
-    "injection",
     "password",
     "scanning",
     "xss"
   ],
+  "min_gaps_seconds": {
+    "train_test_seconds": 3600.0,
+    "val_test_seconds": 3600.0,
+    "train_val_seconds": 0.0
+  },
   "coverage_checks": {
     "all_flows_assigned": true,
+    "all_windows_partitioned": true,
     "row_conservation": true,
-    "normal_in_every_split": true,
+    "output_rows_match_assigned_windows": true,
+    "complete_windows": true,
+    "single_split_per_window": true,
+    "all_campaigns_have_windows": true,
+    "no_campaign_shared_with_test": true,
+    "continuous_cross_file_campaigns_single_split": true,
+    "campaign_tiers_respected": true,
+    "train_test_window_gap": true,
+    "val_test_window_gap": true,
+    "every_split_has_windows": true,
+    "normal_and_attack_in_every_split": true,
     "every_attack_type_in_test": true,
     "trainable_types_in_train": true,
-    "trainable_types_in_val": true,
-    "no_attack_segment_in_multiple_tiers": true,
-    "test_campaigns_disjoint_from_train": true
+    "trainable_types_in_val": true
   },
   "all_checks_passed": true,
-  "segments": [
+  "dropped_windows": [
     {
-      "segment_id": "Network_dataset_1:normal:1",
       "source_file": "Network_dataset_1.csv",
-      "type": "normal",
-      "label": 0,
-      "tier": "normal_time",
-      "val_fraction": 0.0,
-      "reason": "normal background: time split per file"
+      "window_start": "2019-04-03T17:00:00+00:00",
+      "flow_count": 4373,
+      "attack_flow_count": 0,
+      "reason": "gap between baseline normal blocks"
     },
     {
-      "segment_id": "Network_dataset_1:normal:2",
       "source_file": "Network_dataset_1.csv",
-      "type": "normal",
-      "label": 0,
-      "tier": "normal_time",
-      "val_fraction": 0.0,
-      "reason": "normal background: time split per file"
+      "window_start": "2019-04-04T01:00:00+00:00",
+      "flow_count": 4169,
+      "attack_flow_count": 0,
+      "reason": "gap between baseline normal blocks"
     },
     {
-      "segment_id": "Network_dataset_1:scanning:1",
-      "source_file": "Network_dataset_1.csv",
+      "source_file": "Network_dataset_20.csv",
+      "window_start": "2019-04-27T04:00:00+00:00",
+      "flow_count": 26944,
+      "attack_flow_count": 26062,
+      "reason": "gap guard: within gap of test window"
+    }
+  ],
+  "campaigns": [
+    {
+      "campaign_id": "scanning:1",
       "type": "scanning",
       "label": 1,
+      "t_start": "2019-04-23T12:10:10+00:00",
+      "t_end": "2019-04-23T13:23:00+00:00",
+      "source_files": [
+        "Network_dataset_1.csv"
+      ],
+      "segment_ids": [
+        "Network_dataset_1:scanning:1"
+      ],
+      "n_segments": 1,
+      "is_cross_file": false,
       "tier": "train",
       "val_fraction": 0.15,
-      "reason": "earliest segment for type"
+      "reason": "earliest campaign for type",
+      "val_windows": 1,
+      "window_count": 2,
+      "window_counts": {
+        "train": 1,
+        "val": 1
+      }
     },
     {
-      "segment_id": "Network_dataset_11:dos:1",
-      "source_file": "Network_dataset_11.csv",
+      "campaign_id": "scanning:2",
+      "type": "scanning",
+      "label": 1,
+      "t_start": "2019-04-24T06:12:48+00:00",
+      "t_end": "2019-04-24T09:22:45+00:00",
+      "source_files": [
+        "Network_dataset_8.csv"
+      ],
+      "segment_ids": [
+        "Network_dataset_8:scanning:1"
+      ],
+      "n_segments": 1,
+      "is_cross_file": false,
+      "tier": "test",
+      "val_fraction": 0.0,
+      "reason": "latest campaign for type",
+      "val_windows": 0,
+      "window_count": 2,
+      "window_counts": {
+        "test": 2
+      }
+    },
+    {
+      "campaign_id": "dos:1",
       "type": "dos",
       "label": 1,
-      "tier": "test",
-      "val_fraction": 0.0,
-      "reason": "latest segment for type"
+      "t_start": "2019-04-24T18:13:42+00:00",
+      "t_end": "2019-04-24T20:13:13+00:00",
+      "source_files": [
+        "Network_dataset_8.csv"
+      ],
+      "segment_ids": [
+        "Network_dataset_8:dos:1"
+      ],
+      "n_segments": 1,
+      "is_cross_file": false,
+      "tier": "train",
+      "val_fraction": 0.15,
+      "reason": "earliest campaign for type",
+      "val_windows": 1,
+      "window_count": 3,
+      "window_counts": {
+        "train": 2,
+        "val": 1
+      }
     },
     {
-      "segment_id": "Network_dataset_11:injection:1",
-      "source_file": "Network_dataset_11.csv",
+      "campaign_id": "dos:2",
+      "type": "dos",
+      "label": 1,
+      "t_start": "2019-04-25T00:50:26+00:00",
+      "t_end": "2019-04-25T02:50:21+00:00",
+      "source_files": [
+        "Network_dataset_11.csv"
+      ],
+      "segment_ids": [
+        "Network_dataset_11:dos:1"
+      ],
+      "n_segments": 1,
+      "is_cross_file": false,
+      "tier": "test",
+      "val_fraction": 0.0,
+      "reason": "latest campaign for type",
+      "val_windows": 0,
+      "window_count": 3,
+      "window_counts": {
+        "test": 3
+      }
+    },
+    {
+      "campaign_id": "injection:1",
       "type": "injection",
       "label": 1,
-      "tier": "train",
-      "val_fraction": 0.15,
-      "reason": "earliest segment for type"
-    },
-    {
-      "segment_id": "Network_dataset_11:normal:1",
-      "source_file": "Network_dataset_11.csv",
-      "type": "normal",
-      "label": 0,
-      "tier": "normal_time",
+      "t_start": "2019-04-25T05:49:20+00:00",
+      "t_end": "2019-04-25T10:14:19+00:00",
+      "source_files": [
+        "Network_dataset_11.csv",
+        "Network_dataset_12.csv"
+      ],
+      "segment_ids": [
+        "Network_dataset_11:injection:1",
+        "Network_dataset_12:injection:1"
+      ],
+      "n_segments": 2,
+      "is_cross_file": true,
+      "tier": "test",
       "val_fraction": 0.0,
-      "reason": "normal background: time split per file"
+      "reason": "single continuous campaign: test-only",
+      "val_windows": 0,
+      "window_count": 7,
+      "window_counts": {
+        "test": 7
+      }
     },
     {
-      "segment_id": "Network_dataset_12:ddos:1",
-      "source_file": "Network_dataset_12.csv",
+      "campaign_id": "ddos:1",
       "type": "ddos",
       "label": 1,
+      "t_start": "2019-04-25T14:48:47+00:00",
+      "t_end": "2019-04-25T17:01:59+00:00",
+      "source_files": [
+        "Network_dataset_12.csv"
+      ],
+      "segment_ids": [
+        "Network_dataset_12:ddos:1"
+      ],
+      "n_segments": 1,
+      "is_cross_file": false,
       "tier": "train",
       "val_fraction": 0.15,
-      "reason": "earliest segment for type"
+      "reason": "earliest campaign for type",
+      "val_windows": 1,
+      "window_count": 4,
+      "window_counts": {
+        "train": 3,
+        "val": 1
+      }
     },
     {
-      "segment_id": "Network_dataset_12:injection:1",
-      "source_file": "Network_dataset_12.csv",
-      "type": "injection",
-      "label": 1,
-      "tier": "test",
-      "val_fraction": 0.0,
-      "reason": "latest segment for type"
-    },
-    {
-      "segment_id": "Network_dataset_12:normal:1",
-      "source_file": "Network_dataset_12.csv",
-      "type": "normal",
-      "label": 0,
-      "tier": "normal_time",
-      "val_fraction": 0.0,
-      "reason": "normal background: time split per file"
-    },
-    {
-      "segment_id": "Network_dataset_18:ddos:1",
-      "source_file": "Network_dataset_18.csv",
+      "campaign_id": "ddos:2",
       "type": "ddos",
       "label": 1,
+      "t_start": "2019-04-26T05:27:11+00:00",
+      "t_end": "2019-04-26T07:33:32+00:00",
+      "source_files": [
+        "Network_dataset_18.csv"
+      ],
+      "segment_ids": [
+        "Network_dataset_18:ddos:1"
+      ],
+      "n_segments": 1,
+      "is_cross_file": false,
       "tier": "test",
       "val_fraction": 0.0,
-      "reason": "latest segment for type"
+      "reason": "latest campaign for type",
+      "val_windows": 0,
+      "window_count": 3,
+      "window_counts": {
+        "test": 3
+      }
     },
     {
-      "segment_id": "Network_dataset_18:normal:1",
-      "source_file": "Network_dataset_18.csv",
-      "type": "normal",
-      "label": 0,
-      "tier": "normal_time",
-      "val_fraction": 0.0,
-      "reason": "normal background: time split per file"
-    },
-    {
-      "segment_id": "Network_dataset_18:normal:2",
-      "source_file": "Network_dataset_18.csv",
-      "type": "normal",
-      "label": 0,
-      "tier": "normal_time",
-      "val_fraction": 0.0,
-      "reason": "normal background: time split per file"
-    },
-    {
-      "segment_id": "Network_dataset_18:password:1",
-      "source_file": "Network_dataset_18.csv",
+      "campaign_id": "password:1",
       "type": "password",
       "label": 1,
+      "t_start": "2019-04-26T13:45:48+00:00",
+      "t_end": "2019-04-26T17:54:05+00:00",
+      "source_files": [
+        "Network_dataset_18.csv"
+      ],
+      "segment_ids": [
+        "Network_dataset_18:password:1"
+      ],
+      "n_segments": 1,
+      "is_cross_file": false,
       "tier": "train",
       "val_fraction": 0.15,
-      "reason": "earliest segment for type"
+      "reason": "earliest campaign for type",
+      "val_windows": 1,
+      "window_count": 5,
+      "window_counts": {
+        "train": 4,
+        "val": 1
+      }
     },
     {
-      "segment_id": "Network_dataset_20:normal:1",
-      "source_file": "Network_dataset_20.csv",
-      "type": "normal",
-      "label": 0,
-      "tier": "normal_time",
-      "val_fraction": 0.0,
-      "reason": "normal background: time split per file"
-    },
-    {
-      "segment_id": "Network_dataset_20:password:1",
-      "source_file": "Network_dataset_20.csv",
+      "campaign_id": "password:2",
       "type": "password",
       "label": 1,
+      "t_start": "2019-04-27T01:25:17+00:00",
+      "t_end": "2019-04-27T03:47:45+00:00",
+      "source_files": [
+        "Network_dataset_20.csv"
+      ],
+      "segment_ids": [
+        "Network_dataset_20:password:1"
+      ],
+      "n_segments": 1,
+      "is_cross_file": false,
       "tier": "test",
       "val_fraction": 0.0,
-      "reason": "latest segment for type"
+      "reason": "latest campaign for type",
+      "val_windows": 0,
+      "window_count": 3,
+      "window_counts": {
+        "test": 3
+      }
     },
     {
-      "segment_id": "Network_dataset_20:xss:1",
-      "source_file": "Network_dataset_20.csv",
+      "campaign_id": "xss:1",
       "type": "xss",
       "label": 1,
+      "t_start": "2019-04-27T04:54:22+00:00",
+      "t_end": "2019-04-27T07:57:43+00:00",
+      "source_files": [
+        "Network_dataset_20.csv"
+      ],
+      "segment_ids": [
+        "Network_dataset_20:xss:1"
+      ],
+      "n_segments": 1,
+      "is_cross_file": false,
       "tier": "train",
       "val_fraction": 0.15,
-      "reason": "earliest segment for type"
+      "reason": "earliest campaign for type",
+      "val_windows": 1,
+      "window_count": 4,
+      "window_counts": {
+        "train": 2,
+        "val": 1,
+        "DROP": 1
+      }
     },
     {
-      "segment_id": "Network_dataset_22:backdoor:1",
-      "source_file": "Network_dataset_22.csv",
-      "type": "backdoor",
+      "campaign_id": "xss:2",
+      "type": "xss",
       "label": 1,
-      "tier": "train",
-      "val_fraction": 0.15,
-      "reason": "earliest segment for type"
-    },
-    {
-      "segment_id": "Network_dataset_22:normal:1",
-      "source_file": "Network_dataset_22.csv",
-      "type": "normal",
-      "label": 0,
-      "tier": "normal_time",
+      "t_start": "2019-04-27T11:06:41+00:00",
+      "t_end": "2019-04-27T12:40:53+00:00",
+      "source_files": [
+        "Network_dataset_22.csv"
+      ],
+      "segment_ids": [
+        "Network_dataset_22:xss:1"
+      ],
+      "n_segments": 1,
+      "is_cross_file": false,
+      "tier": "test",
       "val_fraction": 0.0,
-      "reason": "normal background: time split per file"
+      "reason": "latest campaign for type",
+      "val_windows": 0,
+      "window_count": 2,
+      "window_counts": {
+        "test": 2
+      }
     },
     {
-      "segment_id": "Network_dataset_22:normal:2",
-      "source_file": "Network_dataset_22.csv",
-      "type": "normal",
-      "label": 0,
-      "tier": "normal_time",
-      "val_fraction": 0.0,
-      "reason": "normal background: time split per file"
-    },
-    {
-      "segment_id": "Network_dataset_22:ransomware:1",
-      "source_file": "Network_dataset_22.csv",
+      "campaign_id": "ransomware:1",
       "type": "ransomware",
       "label": 1,
+      "t_start": "2019-04-28T03:49:50+00:00",
+      "t_end": "2019-04-28T06:05:25+00:00",
+      "source_files": [
+        "Network_dataset_22.csv"
+      ],
+      "segment_ids": [
+        "Network_dataset_22:ransomware:1"
+      ],
+      "n_segments": 1,
+      "is_cross_file": false,
       "tier": "test",
       "val_fraction": 0.0,
-      "reason": "single-segment type: test-only"
+      "reason": "single continuous campaign: test-only",
+      "val_windows": 0,
+      "window_count": 4,
+      "window_counts": {
+        "test": 4
+      }
     },
     {
-      "segment_id": "Network_dataset_22:xss:1",
-      "source_file": "Network_dataset_22.csv",
-      "type": "xss",
-      "label": 1,
-      "tier": "test",
-      "val_fraction": 0.0,
-      "reason": "latest segment for type"
-    },
-    {
-      "segment_id": "Network_dataset_23:backdoor:1",
-      "source_file": "Network_dataset_23.csv",
+      "campaign_id": "backdoor:1",
       "type": "backdoor",
       "label": 1,
+      "t_start": "2019-04-28T07:29:59+00:00",
+      "t_end": "2019-04-29T09:45:33+00:00",
+      "source_files": [
+        "Network_dataset_22.csv",
+        "Network_dataset_23.csv"
+      ],
+      "segment_ids": [
+        "Network_dataset_22:backdoor:1",
+        "Network_dataset_23:backdoor:1"
+      ],
+      "n_segments": 2,
+      "is_cross_file": true,
       "tier": "test",
       "val_fraction": 0.0,
-      "reason": "latest segment for type"
+      "reason": "single continuous campaign: test-only",
+      "val_windows": 0,
+      "window_count": 28,
+      "window_counts": {
+        "test": 28
+      }
     },
     {
-      "segment_id": "Network_dataset_23:mitm:1",
-      "source_file": "Network_dataset_23.csv",
+      "campaign_id": "mitm:1",
       "type": "mitm",
       "label": 1,
+      "t_start": "2019-04-29T12:20:42+00:00",
+      "t_end": "2019-04-29T14:45:29+00:00",
+      "source_files": [
+        "Network_dataset_23.csv"
+      ],
+      "segment_ids": [
+        "Network_dataset_23:mitm:1"
+      ],
+      "n_segments": 1,
+      "is_cross_file": false,
       "tier": "test",
       "val_fraction": 0.0,
-      "reason": "single-segment type: test-only"
+      "reason": "single continuous campaign: test-only",
+      "val_windows": 0,
+      "window_count": 3,
+      "window_counts": {
+        "test": 3
+      }
+    }
+  ],
+  "window_assignments": [
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T09:00:00+00:00",
+      "flow_count": 554,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
     },
     {
-      "segment_id": "Network_dataset_23:normal:1",
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T10:00:00+00:00",
+      "flow_count": 2510,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T11:00:00+00:00",
+      "flow_count": 2427,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T12:00:00+00:00",
+      "flow_count": 1818,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T13:00:00+00:00",
+      "flow_count": 1754,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T14:00:00+00:00",
+      "flow_count": 1801,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T15:00:00+00:00",
+      "flow_count": 2192,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T16:00:00+00:00",
+      "flow_count": 4725,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T17:00:00+00:00",
+      "flow_count": 4330,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T18:00:00+00:00",
+      "flow_count": 3480,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T19:00:00+00:00",
+      "flow_count": 3720,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T20:00:00+00:00",
+      "flow_count": 3718,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T21:00:00+00:00",
+      "flow_count": 3427,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T22:00:00+00:00",
+      "flow_count": 3378,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-02T23:00:00+00:00",
+      "flow_count": 3427,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T00:00:00+00:00",
+      "flow_count": 3708,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T01:00:00+00:00",
+      "flow_count": 4868,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T02:00:00+00:00",
+      "flow_count": 5141,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T03:00:00+00:00",
+      "flow_count": 5099,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T04:00:00+00:00",
+      "flow_count": 5671,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T05:00:00+00:00",
+      "flow_count": 5783,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T06:00:00+00:00",
+      "flow_count": 5478,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T07:00:00+00:00",
+      "flow_count": 5502,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T08:00:00+00:00",
+      "flow_count": 6408,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T09:00:00+00:00",
+      "flow_count": 5658,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T10:00:00+00:00",
+      "flow_count": 5758,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T11:00:00+00:00",
+      "flow_count": 5792,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T12:00:00+00:00",
+      "flow_count": 5098,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T13:00:00+00:00",
+      "flow_count": 4531,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T14:00:00+00:00",
+      "flow_count": 4173,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T15:00:00+00:00",
+      "flow_count": 4216,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T16:00:00+00:00",
+      "flow_count": 4492,
+      "attack_flow_count": 0,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T17:00:00+00:00",
+      "flow_count": 4373,
+      "attack_flow_count": 0,
+      "split": "DROP",
+      "drop_reason": "gap between baseline normal blocks"
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T18:00:00+00:00",
+      "flow_count": 4032,
+      "attack_flow_count": 0,
+      "split": "val",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T19:00:00+00:00",
+      "flow_count": 4585,
+      "attack_flow_count": 0,
+      "split": "val",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T20:00:00+00:00",
+      "flow_count": 4075,
+      "attack_flow_count": 0,
+      "split": "val",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T21:00:00+00:00",
+      "flow_count": 4134,
+      "attack_flow_count": 0,
+      "split": "val",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T22:00:00+00:00",
+      "flow_count": 4113,
+      "attack_flow_count": 0,
+      "split": "val",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-03T23:00:00+00:00",
+      "flow_count": 4086,
+      "attack_flow_count": 0,
+      "split": "val",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-04T00:00:00+00:00",
+      "flow_count": 3823,
+      "attack_flow_count": 0,
+      "split": "val",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-04T01:00:00+00:00",
+      "flow_count": 4169,
+      "attack_flow_count": 0,
+      "split": "DROP",
+      "drop_reason": "gap between baseline normal blocks"
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-04T02:00:00+00:00",
+      "flow_count": 4064,
+      "attack_flow_count": 0,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-04T03:00:00+00:00",
+      "flow_count": 3958,
+      "attack_flow_count": 0,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-04T04:00:00+00:00",
+      "flow_count": 4232,
+      "attack_flow_count": 0,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-04T05:00:00+00:00",
+      "flow_count": 4953,
+      "attack_flow_count": 0,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-04T06:00:00+00:00",
+      "flow_count": 4650,
+      "attack_flow_count": 0,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-04T07:00:00+00:00",
+      "flow_count": 4590,
+      "attack_flow_count": 0,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-23T12:00:00+00:00",
+      "flow_count": 64958,
+      "attack_flow_count": 60763,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_1.csv",
+      "window_start": "2019-04-23T13:00:00+00:00",
+      "flow_count": 734143,
+      "attack_flow_count": 730558,
+      "split": "val",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_8.csv",
+      "window_start": "2019-04-24T06:00:00+00:00",
+      "flow_count": 383847,
+      "attack_flow_count": 382678,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_8.csv",
+      "window_start": "2019-04-24T09:00:00+00:00",
+      "flow_count": 5584,
+      "attack_flow_count": 5584,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_8.csv",
+      "window_start": "2019-04-24T18:00:00+00:00",
+      "flow_count": 79425,
+      "attack_flow_count": 71412,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_8.csv",
+      "window_start": "2019-04-24T19:00:00+00:00",
+      "flow_count": 200333,
+      "attack_flow_count": 190566,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_8.csv",
+      "window_start": "2019-04-24T20:00:00+00:00",
+      "flow_count": 51854,
+      "attack_flow_count": 49497,
+      "split": "val",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_11.csv",
+      "window_start": "2019-04-25T00:00:00+00:00",
+      "flow_count": 39149,
+      "attack_flow_count": 36946,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_11.csv",
+      "window_start": "2019-04-25T01:00:00+00:00",
+      "flow_count": 244205,
+      "attack_flow_count": 230667,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_11.csv",
+      "window_start": "2019-04-25T02:00:00+00:00",
+      "flow_count": 203549,
+      "attack_flow_count": 192156,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_11.csv",
+      "window_start": "2019-04-25T05:00:00+00:00",
+      "flow_count": 2894,
+      "attack_flow_count": 1375,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_11.csv",
+      "window_start": "2019-04-25T06:00:00+00:00",
+      "flow_count": 118359,
+      "attack_flow_count": 112387,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_11.csv",
+      "window_start": "2019-04-25T07:00:00+00:00",
+      "flow_count": 11976,
+      "attack_flow_count": 11433,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_12.csv",
+      "window_start": "2019-04-25T07:00:00+00:00",
+      "flow_count": 89087,
+      "attack_flow_count": 84072,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_12.csv",
+      "window_start": "2019-04-25T08:00:00+00:00",
+      "flow_count": 140199,
+      "attack_flow_count": 135029,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_12.csv",
+      "window_start": "2019-04-25T09:00:00+00:00",
+      "flow_count": 80576,
+      "attack_flow_count": 75544,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_12.csv",
+      "window_start": "2019-04-25T10:00:00+00:00",
+      "flow_count": 33979,
+      "attack_flow_count": 32819,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_12.csv",
+      "window_start": "2019-04-25T14:00:00+00:00",
+      "flow_count": 69747,
+      "attack_flow_count": 62173,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_12.csv",
+      "window_start": "2019-04-25T15:00:00+00:00",
+      "flow_count": 292216,
+      "attack_flow_count": 283616,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_12.csv",
+      "window_start": "2019-04-25T16:00:00+00:00",
+      "flow_count": 285997,
+      "attack_flow_count": 285745,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_12.csv",
+      "window_start": "2019-04-25T17:00:00+00:00",
+      "flow_count": 8199,
+      "attack_flow_count": 8196,
+      "split": "val",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_18.csv",
+      "window_start": "2019-04-26T05:00:00+00:00",
+      "flow_count": 154815,
+      "attack_flow_count": 154226,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_18.csv",
+      "window_start": "2019-04-26T06:00:00+00:00",
+      "flow_count": 238805,
+      "attack_flow_count": 213171,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_18.csv",
+      "window_start": "2019-04-26T07:00:00+00:00",
+      "flow_count": 123481,
+      "attack_flow_count": 113930,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_18.csv",
+      "window_start": "2019-04-26T13:00:00+00:00",
+      "flow_count": 16209,
+      "attack_flow_count": 13259,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_18.csv",
+      "window_start": "2019-04-26T14:00:00+00:00",
+      "flow_count": 89780,
+      "attack_flow_count": 84549,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_18.csv",
+      "window_start": "2019-04-26T15:00:00+00:00",
+      "flow_count": 67297,
+      "attack_flow_count": 66098,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_18.csv",
+      "window_start": "2019-04-26T16:00:00+00:00",
+      "flow_count": 99795,
+      "attack_flow_count": 96353,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_18.csv",
+      "window_start": "2019-04-26T17:00:00+00:00",
+      "flow_count": 127705,
+      "attack_flow_count": 126865,
+      "split": "val",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_20.csv",
+      "window_start": "2019-04-27T01:00:00+00:00",
+      "flow_count": 82761,
+      "attack_flow_count": 80359,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_20.csv",
+      "window_start": "2019-04-27T02:00:00+00:00",
+      "flow_count": 153363,
+      "attack_flow_count": 148974,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_20.csv",
+      "window_start": "2019-04-27T03:00:00+00:00",
+      "flow_count": 118537,
+      "attack_flow_count": 114819,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_20.csv",
+      "window_start": "2019-04-27T04:00:00+00:00",
+      "flow_count": 26944,
+      "attack_flow_count": 26062,
+      "split": "DROP",
+      "drop_reason": "gap guard: within gap of test window"
+    },
+    {
+      "source_file": "Network_dataset_20.csv",
+      "window_start": "2019-04-27T05:00:00+00:00",
+      "flow_count": 263516,
+      "attack_flow_count": 258758,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_20.csv",
+      "window_start": "2019-04-27T06:00:00+00:00",
+      "flow_count": 51846,
+      "attack_flow_count": 51109,
+      "split": "train",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_20.csv",
+      "window_start": "2019-04-27T07:00:00+00:00",
+      "flow_count": 303033,
+      "attack_flow_count": 298837,
+      "split": "val",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-27T11:00:00+00:00",
+      "flow_count": 282995,
+      "attack_flow_count": 279237,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-27T12:00:00+00:00",
+      "flow_count": 212267,
+      "attack_flow_count": 209348,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T03:00:00+00:00",
+      "flow_count": 10617,
+      "attack_flow_count": 38,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T04:00:00+00:00",
+      "flow_count": 83239,
+      "attack_flow_count": 20654,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T05:00:00+00:00",
+      "flow_count": 37242,
+      "attack_flow_count": 11520,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T06:00:00+00:00",
+      "flow_count": 2568,
+      "attack_flow_count": 2,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T07:00:00+00:00",
+      "flow_count": 5548,
+      "attack_flow_count": 1856,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T08:00:00+00:00",
+      "flow_count": 18594,
+      "attack_flow_count": 15048,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T09:00:00+00:00",
+      "flow_count": 18479,
+      "attack_flow_count": 15287,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T10:00:00+00:00",
+      "flow_count": 18122,
+      "attack_flow_count": 15294,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T11:00:00+00:00",
+      "flow_count": 17010,
+      "attack_flow_count": 15259,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T12:00:00+00:00",
+      "flow_count": 16572,
+      "attack_flow_count": 15277,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T13:00:00+00:00",
+      "flow_count": 16848,
+      "attack_flow_count": 15291,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T14:00:00+00:00",
+      "flow_count": 16623,
+      "attack_flow_count": 15291,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T15:00:00+00:00",
+      "flow_count": 16475,
+      "attack_flow_count": 15277,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T16:00:00+00:00",
+      "flow_count": 16268,
+      "attack_flow_count": 15062,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T17:00:00+00:00",
+      "flow_count": 15293,
+      "attack_flow_count": 14100,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T18:00:00+00:00",
+      "flow_count": 14571,
+      "attack_flow_count": 13252,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T19:00:00+00:00",
+      "flow_count": 13055,
+      "attack_flow_count": 11389,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T20:00:00+00:00",
+      "flow_count": 24024,
+      "attack_flow_count": 22682,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_22.csv",
+      "window_start": "2019-04-28T21:00:00+00:00",
+      "flow_count": 2301,
+      "attack_flow_count": 2213,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
       "source_file": "Network_dataset_23.csv",
-      "type": "normal",
-      "label": 0,
-      "tier": "normal_time",
-      "val_fraction": 0.0,
-      "reason": "normal background: time split per file"
+      "window_start": "2019-04-28T21:00:00+00:00",
+      "flow_count": 22758,
+      "attack_flow_count": 21737,
+      "split": "test",
+      "drop_reason": ""
     },
     {
-      "segment_id": "Network_dataset_8:dos:1",
-      "source_file": "Network_dataset_8.csv",
-      "type": "dos",
-      "label": 1,
-      "tier": "train",
-      "val_fraction": 0.15,
-      "reason": "earliest segment for type"
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-28T22:00:00+00:00",
+      "flow_count": 25015,
+      "attack_flow_count": 23921,
+      "split": "test",
+      "drop_reason": ""
     },
     {
-      "segment_id": "Network_dataset_8:normal:1",
-      "source_file": "Network_dataset_8.csv",
-      "type": "normal",
-      "label": 0,
-      "tier": "normal_time",
-      "val_fraction": 0.0,
-      "reason": "normal background: time split per file"
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-28T23:00:00+00:00",
+      "flow_count": 25048,
+      "attack_flow_count": 23913,
+      "split": "test",
+      "drop_reason": ""
     },
     {
-      "segment_id": "Network_dataset_8:normal:2",
-      "source_file": "Network_dataset_8.csv",
-      "type": "normal",
-      "label": 0,
-      "tier": "normal_time",
-      "val_fraction": 0.0,
-      "reason": "normal background: time split per file"
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-29T00:00:00+00:00",
+      "flow_count": 25009,
+      "attack_flow_count": 23930,
+      "split": "test",
+      "drop_reason": ""
     },
     {
-      "segment_id": "Network_dataset_8:scanning:1",
-      "source_file": "Network_dataset_8.csv",
-      "type": "scanning",
-      "label": 1,
-      "tier": "test",
-      "val_fraction": 0.0,
-      "reason": "latest segment for type"
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-29T01:00:00+00:00",
+      "flow_count": 24979,
+      "attack_flow_count": 23924,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-29T02:00:00+00:00",
+      "flow_count": 24857,
+      "attack_flow_count": 23854,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-29T03:00:00+00:00",
+      "flow_count": 25121,
+      "attack_flow_count": 23873,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-29T04:00:00+00:00",
+      "flow_count": 25058,
+      "attack_flow_count": 23886,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-29T05:00:00+00:00",
+      "flow_count": 24799,
+      "attack_flow_count": 23803,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-29T06:00:00+00:00",
+      "flow_count": 25158,
+      "attack_flow_count": 23933,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-29T07:00:00+00:00",
+      "flow_count": 25056,
+      "attack_flow_count": 23938,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-29T08:00:00+00:00",
+      "flow_count": 25193,
+      "attack_flow_count": 23933,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-29T09:00:00+00:00",
+      "flow_count": 19299,
+      "attack_flow_count": 18162,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-29T12:00:00+00:00",
+      "flow_count": 5275,
+      "attack_flow_count": 304,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-29T13:00:00+00:00",
+      "flow_count": 2661,
+      "attack_flow_count": 181,
+      "split": "test",
+      "drop_reason": ""
+    },
+    {
+      "source_file": "Network_dataset_23.csv",
+      "window_start": "2019-04-29T14:00:00+00:00",
+      "flow_count": 11018,
+      "attack_flow_count": 558,
+      "split": "test",
+      "drop_reason": ""
     }
   ]
 }
